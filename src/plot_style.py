@@ -18,6 +18,9 @@ BASELINE = "#c3c2b7"
 SERIES = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948"]
 BLUE, ORANGE, AQUA, YELLOW = SERIES[0], SERIES[1], SERIES[2], SERIES[3]
 
+SEQUENTIAL = LinearSegmentedColormap.from_list("blues", ["#cde2fb", "#86b6ef", "#3987e5", "#1c5cab", "#0d366b"])
+ORDINAL_BLUES = ["#86b6ef", "#2a78d6", "#104281"]
+
 DIVERGING = LinearSegmentedColormap.from_list(
     "blue_red", ["#184f95", "#3987e5", "#9ec5f4", "#f0efec", "#f3b0af", "#e34948", "#a92e2d"]
 )
@@ -37,7 +40,7 @@ def apply_style():
             "font.size": 10,
             "text.color": INK,
             "axes.titlesize": 12,
-            "axes.titleweight": "semibold",
+            "axes.titleweight": "bold",
             "axes.titlelocation": "left",
             "axes.titlepad": 12,
             "axes.labelcolor": INK_SECONDARY,
