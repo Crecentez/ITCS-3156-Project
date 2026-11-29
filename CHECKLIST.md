@@ -1,7 +1,37 @@
 # Project Checklist: CLT Departure Delays
 
-**Status:** Phases 0–6 done (all code). Remaining: Phase 7 report and submission.
+**Status:** All code is done (Phases 0–6). What's left is the report and submission.
 **Due date:** ________
+
+## What's left
+
+### Before writing
+- [ ] Fill in the due date above
+- [ ] Sign up on the Project Team Sign-Up Sheet
+- [ ] Confirm team members (solo, or two-person with Crecentez) and add names to README
+- [ ] (Optional) Open the notebooks with the **Python (CLT delays .venv)** kernel and skim the outputs
+
+### Report sections
+- [ ] Cover page: title and team member names
+- [ ] Introduction: problem and why it matters
+- [ ] Data: dataset, EDA visuals, preprocessing. Sources: notebooks 01–02, figures 01–10
+- [ ] Methods: baseline + logistic regression, random forest, gradient boosting, and why each was chosen. Sources: notebook 03, `src/models.py`, `reports/results/best_params.json`
+- [ ] Results: setup (time split, `TimeSeriesSplit` tuning, Aug–Sep thresholds), metrics, comparison, analysis. Sources: `reports/results/test_metrics.csv`, figures 11–17 (notebook 04)
+- [ ] Improvement experiments: recent history and weather, including the upper-bound caveat. Sources: `reports/results/feature_set_metrics.csv`, figures 18–20 (notebook 05)
+- [ ] Conclusions, including what you learned
+- [ ] References in MLA (BTS on-time data, Iowa Environmental Mesonet, scikit-learn, 2–3 papers)
+- [ ] Acknowledgement: how online resources and AI were used
+- [ ] Team contributions (two-person teams only)
+- [ ] GitHub link in the report
+
+### Wrap-up
+- [ ] README: final results summary
+- [ ] Export the report as PDF
+- [ ] Submit the PDF and GitHub link on Canvas
+
+---
+
+## Done
 
 ## Phase 0: Setup
 - [x] Public GitHub repo created and shared with ckelly55-sudo
@@ -9,8 +39,6 @@
 - [x] Folder layout: `src/`, `notebooks/`, `data/`, `reports/figures/`
 - [x] `README.md`, `requirements.txt`, `.gitignore`
 - [x] Python environment with pandas, scikit-learn, matplotlib, seaborn, Jupyter
-- [ ] Team signed up on the Project Team Sign-Up Sheet
-- [ ] Team members confirmed (solo or two-person) and names added to README
 
 ## Phase 1: Get the data
 - [x] Download all 12 months of 2025 BTS on-time data
@@ -69,18 +97,7 @@
 - [x] Retrain all models on schedule / + history / + weather and compare
 - [x] Upper-bound caveat noted in notebook 05
 
-## Phase 7: Report and submission
-- [ ] Cover page: title and team member names
-- [ ] Introduction: problem and why it matters
-- [ ] Data: dataset, EDA visuals, preprocessing
-- [ ] Methods: both algorithms and why they were chosen
-- [ ] Results: setup, results, comparison, analysis
-- [ ] Conclusions, including what you learned
-- [ ] References in MLA (BTS, IEM, scikit-learn, 2–3 papers)
-- [ ] Acknowledgement: how online resources and AI were used
-- [ ] Team contributions (two-person teams only)
+## Repo
 - [x] Repo is publicly accessible
-- [ ] GitHub link in the report
 - [x] README: data, features, models, layout, how to run
-- [ ] README: final results summary
-- [ ] Export PDF and submit on Canvas
+- [x] All commits authored by ckelly55-sudo
