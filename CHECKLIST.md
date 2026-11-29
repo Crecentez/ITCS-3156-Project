@@ -1,6 +1,6 @@
 # Project Checklist: CLT Departure Delays
 
-**Status:** Phases 0–3 done. Next up: models (Phase 4).
+**Status:** Phases 0–6 done (all code). Remaining: Phase 7 report and submission.
 **Due date:** ________
 
 ## Phase 0: Setup
@@ -46,26 +46,28 @@
 - [x] All steps wrapped in a scikit-learn `Pipeline`
 
 ## Phase 4: Models
-- [ ] Baseline: always predict "on time" (~76% accuracy, which shows why accuracy misleads)
-- [ ] Model 1: logistic regression, with rationale
-- [ ] Model 2: Random Forest or gradient boosting, with rationale
-- [ ] Class weights to handle the 24% / 76% imbalance
-- [ ] Tune with `RandomizedSearchCV` + `TimeSeriesSplit`, scored on F1 or PR-AUC
-- [ ] (Optional) tune the decision threshold
+- [x] Baseline: always predict "on time" (78% test accuracy, 0 recall)
+- [x] Model 1: logistic regression (trained and tuned)
+- [x] Model 2: random forest (trained and tuned)
+- [x] Model 3: histogram gradient boosting (trained and tuned)
+- [x] Class weights to handle the 24% / 76% imbalance
+- [x] Tune with `RandomizedSearchCV` + `TimeSeriesSplit`, scored on F1 or PR-AUC
+- [x] Decision threshold tuned for F1 on Aug–Sep
 
 ## Phase 5: Results and analysis
-- [ ] Metrics table: accuracy, precision, recall, F1, ROC-AUC, PR-AUC
-- [ ] ROC and precision-recall curves
-- [ ] Confusion matrix per model
-- [ ] Feature importance (permutation importance)
-- [ ] Error analysis by month, hour, and airline
-- [ ] Note the Oct–Dec holiday shift between train and test
+- [x] Metrics table: accuracy, precision, recall, F1, ROC-AUC, PR-AUC
+- [x] ROC and precision-recall curves
+- [x] Confusion matrix per model
+- [x] Feature importance (permutation importance)
+- [x] Error analysis by month, hour, and airline
+- [x] Probability calibration curve
+- [x] By-month results covering the Oct–Dec shift (notebook 04)
 
 ## Phase 6: Improvement experiment (weather)
-- [ ] Download 2025 hourly KCLT weather from Iowa Environmental Mesonet
-- [ ] Join weather to flights by date and hour
-- [ ] Retrain both models with weather and compare
-- [ ] Explain that observed weather is an upper bound on what a forecast would give
+- [x] Download 2025 hourly KCLT weather from Iowa Environmental Mesonet
+- [x] Join weather to flights by date and hour
+- [x] Retrain all models on schedule / + history / + weather and compare
+- [x] Upper-bound caveat noted in notebook 05
 
 ## Phase 7: Report and submission
 - [ ] Cover page: title and team member names
@@ -79,5 +81,6 @@
 - [ ] Team contributions (two-person teams only)
 - [x] Repo is publicly accessible
 - [ ] GitHub link in the report
-- [ ] README updated with final results and how to run
+- [x] README: data, features, models, layout, how to run
+- [ ] README: final results summary
 - [ ] Export PDF and submit on Canvas

@@ -10,6 +10,7 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 ROOT = Path(__file__).resolve().parent.parent
 FLIGHTS_PATH = ROOT / "data" / "processed" / "clt_departures_2025.csv.gz"
+WEATHER_PATH = ROOT / "data" / "processed" / "clt_weather_hourly_2025.csv"
 
 TARGET = "DepDel15"
 TEST_START_MONTH = 10
@@ -75,6 +76,21 @@ TREE_NUMERIC = [
 FEATURES = sorted(set(DEST_FEATURE + LINEAR_CATEGORICAL + LINEAR_NUMERIC + TREE_CATEGORICAL + TREE_NUMERIC))
 HISTORY_FEATURES = ["flight_rate_28d", "dest_rate_28d", "clt_rate_prev_day", "clt_rate_prev_7d"]
 ALL_FEATURES = FEATURES + HISTORY_FEATURES
+WEATHER_FEATURES = [
+    "temp_f",
+    "wind_kt",
+    "gust_kt",
+    "visibility_mi",
+    "precip_in",
+    "low_ceiling",
+    "rain",
+    "snow_ice",
+    "thunder_window",
+    "thunder_hours_so_far",
+    "day_thunder_hours",
+    "day_precip_in",
+    "day_max_gust_kt",
+]
 
 
 def load_flights(path=FLIGHTS_PATH):
@@ -135,8 +151,28 @@ def add_history_features(flown):
     return out
 
 
-def load_model_frame(path=FLIGHTS_PATH):
-    return add_history_features(flown_only(add_features(load_flights(path))))
+def load_weather(path=WEATHER_PATH):
+    weather = pd.read_csv(path, parse_dates=["date"]).sort_values(["date", "hour"]).reset_index(drop=True)
+    weather["thunder_window"] = weather["thunder"].rolling(3, center=True, min_periods=1).max().astype(int)
+    weather["thunder_hours_so_far"] = weather.groupby("date")["thunder"].cumsum()
+    daily = weather.groupby("date").agg(
+        day_thunder_hours=("thunder", "sum"),
+        day_precip_in=("precip_in", "sum"),
+        day_max_gust_kt=("gust_kt", "max"),
+    )
+    return weather.join(daily, on="date")
+
+
+def add_weather_features(df, path=WEATHER_PATH):
+    weather = load_weather(path)[["date", "hour"] + WEATHER_FEATURES]
+    merged = df.merge(weather, left_on=["FlightDate", "dep_hour"], right_on=["date", "hour"], how="left")
+    merged.index = df.index
+    return merged.drop(columns=["date", "hour"])
+
+
+def load_model_frame(path=FLIGHTS_PATH, weather=False):
+    frame = add_history_features(flown_only(add_features(load_flights(path))))
+    return add_weather_features(frame) if weather else frame
 
 
 def time_split(df, features=None, test_start_month=TEST_START_MONTH):
