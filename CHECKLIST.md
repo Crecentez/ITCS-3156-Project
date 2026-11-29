@@ -1,6 +1,6 @@
 # Project Checklist: CLT Departure Delays
 
-**Status:** Phases 0–2 done. Next up: preprocessing (Phase 3).
+**Status:** Phases 0–3 done. Next up: models (Phase 4).
 **Due date:** ________
 
 ## Phase 0: Setup
@@ -34,15 +34,16 @@
 - [x] Figures saved to `reports/figures/`
 
 ## Phase 3: Preprocessing
-- [ ] Set aside cancelled and diverted flights, and explain why
-- [ ] Drop leakage columns from model features
-- [ ] Features: departure hour, part of day, weekend flag
-- [ ] Features: days to nearest holiday
-- [ ] Feature: scheduled CLT departures in the same hour (congestion)
-- [ ] Encode airline; destination as top 30 + "other"
-- [ ] Scale numeric features (logistic regression only)
-- [ ] Time-based split: Jan–Sep train, Oct–Dec test
-- [ ] All steps wrapped in a scikit-learn `Pipeline`
+- [x] Set aside cancelled and diverted flights, and explain why
+- [x] Drop leakage columns from model features
+- [x] Features: departure hour, part of day, weekend flag
+- [x] Features: days to nearest holiday
+- [x] Feature: scheduled CLT departures in the same hour (congestion)
+- [x] Encode airline; destination as top 30 + "other"
+- [x] Scale numeric features (logistic regression only)
+- [x] Time-based split: Jan–Sep train, Oct–Dec test
+- [x] Recent-history features (flight number, destination, CLT-wide) from prior days only
+- [x] All steps wrapped in a scikit-learn `Pipeline`
 
 ## Phase 4: Models
 - [ ] Baseline: always predict "on time" (~76% accuracy, which shows why accuracy misleads)

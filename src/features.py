@@ -73,6 +73,8 @@ TREE_NUMERIC = [
     "day_departures",
 ]
 FEATURES = sorted(set(DEST_FEATURE + LINEAR_CATEGORICAL + LINEAR_NUMERIC + TREE_CATEGORICAL + TREE_NUMERIC))
+HISTORY_FEATURES = ["flight_rate_28d", "dest_rate_28d", "clt_rate_prev_day", "clt_rate_prev_7d"]
+ALL_FEATURES = FEATURES + HISTORY_FEATURES
 
 
 def load_flights(path=FLIGHTS_PATH):
@@ -110,12 +112,35 @@ def flown_only(df):
     return flown.sort_values(["FlightDate", "CRSDepTime"]).reset_index(drop=True)
 
 
+def prior_rate(df, keys, days, min_count):
+    group = df.groupby(keys, sort=False).ngroup() if keys else pd.Series(0, index=df.index)
+    table = df.assign(_key=group).pivot_table(
+        index="FlightDate", columns="_key", values=TARGET, aggfunc=["sum", "count"], fill_value=0
+    )
+    dates = pd.date_range(df["FlightDate"].min(), df["FlightDate"].max(), freq="D")
+    sums = table["sum"].reindex(dates, fill_value=0).rolling(days, min_periods=1).sum().shift(1)
+    counts = table["count"].reindex(dates, fill_value=0).rolling(days, min_periods=1).sum().shift(1)
+    rate = (sums / counts).where(counts >= min_count)
+    rows = rate.index.get_indexer(df["FlightDate"])
+    cols = rate.columns.get_indexer(group)
+    return rate.to_numpy()[rows, cols]
+
+
+def add_history_features(flown):
+    out = flown.copy()
+    out["flight_rate_28d"] = prior_rate(out, ["Reporting_Airline", "Flight_Number_Reporting_Airline"], 28, 5)
+    out["dest_rate_28d"] = prior_rate(out, ["Dest"], 28, 10)
+    out["clt_rate_prev_day"] = prior_rate(out, [], 1, 1)
+    out["clt_rate_prev_7d"] = prior_rate(out, [], 7, 1)
+    return out
+
+
 def load_model_frame(path=FLIGHTS_PATH):
-    return flown_only(add_features(load_flights(path)))
+    return add_history_features(flown_only(add_features(load_flights(path))))
 
 
 def time_split(df, features=None, test_start_month=TEST_START_MONTH):
-    features = features or FEATURES
+    features = features or ALL_FEATURES
     train = df[df["Month"] < test_start_month]
     test = df[df["Month"] >= test_start_month]
     return train[features], test[features], train[TARGET], test[TARGET]
