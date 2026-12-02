@@ -9,24 +9,15 @@
       "model__max_samples": 0.5,
       "model__max_features": "sqrt",
       "model__max_depth": 8
-    },
-    "boosting": {
-      "model__l2_regularization": 0.026730883107816707,
-      "model__learning_rate": 0.03819130560209075,
-      "model__max_iter": 100,
-      "model__max_leaf_nodes": 15,
-      "model__min_samples_leaf": 20
     }
   },
   "thresholds": {
     "baseline": 0.5,
     "logreg": 0.46597108204818766,
-    "forest": 0.42561333676029084,
-    "boosting": 0.37987626424565263
+    "forest": 0.4256133367602908
   },
   "cv_pr_auc": {
     "logreg": 0.37572153459326374,
-    "forest": 0.37312581067403616,
-    "boosting": 0.3601972317903729
+    "forest": 0.37312581067403616
   }
 }

@@ -1,7 +1,7 @@
 import numpy as np
 from scipy.stats import loguniform
 from sklearn.dummy import DummyClassifier
-from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
+from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
     accuracy_score,
@@ -23,7 +23,6 @@ MODEL_NAMES = {
     "baseline": "Baseline (always on time)",
     "logreg": "Logistic regression",
     "forest": "Random forest",
-    "boosting": "Gradient boosting",
 }
 
 SEARCH_SPACES = {
@@ -35,16 +34,9 @@ SEARCH_SPACES = {
         "model__max_features": ["sqrt", 0.3, 0.5],
         "model__max_samples": [0.5, 0.8],
     },
-    "boosting": {
-        "model__learning_rate": loguniform(0.02, 0.2),
-        "model__max_leaf_nodes": [15, 31, 63],
-        "model__min_samples_leaf": [20, 50, 100, 200],
-        "model__l2_regularization": loguniform(1e-3, 10),
-        "model__max_iter": [100, 200, 400],
-    },
 }
 
-N_ITER = {"logreg": 12, "forest": 15, "boosting": 20}
+N_ITER = {"logreg": 12, "forest": 15}
 
 
 def make_model(name, extra_numeric=HISTORY_FEATURES, params=None):
@@ -55,9 +47,6 @@ def make_model(name, extra_numeric=HISTORY_FEATURES, params=None):
     elif name == "forest":
         kind = "tree"
         model = RandomForestClassifier(class_weight="balanced_subsample", n_jobs=-1, random_state=RANDOM_STATE)
-    elif name == "boosting":
-        kind = "tree"
-        model = HistGradientBoostingClassifier(class_weight="balanced", random_state=RANDOM_STATE)
     else:
         raise ValueError(name)
     pipeline = Pipeline([("prep", build_preprocessor(kind, extra_numeric)), ("model", model)])

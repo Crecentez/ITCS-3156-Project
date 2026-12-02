@@ -15,7 +15,7 @@
 - [ ] Cover page: title and team member names
 - [ ] Introduction: problem and why it matters
 - [ ] Data: dataset, EDA visuals, preprocessing. Sources: notebooks 01–02, figures 01–10
-- [ ] Methods: baseline + logistic regression, random forest, gradient boosting, and why each was chosen. Sources: notebook 03, `src/models.py`, `reports/results/best_params.json`
+- [ ] Methods: baseline + logistic regression and random forest, and why each was chosen. Sources: notebook 03, `src/models.py`, `reports/results/best_params.json`
 - [ ] Results: setup (time split, `TimeSeriesSplit` tuning, Aug–Sep thresholds), metrics, comparison, analysis. Sources: `reports/results/test_metrics.csv`, figures 11–17 (notebook 04)
 - [ ] Improvement experiments: recent history and weather, including the upper-bound caveat. Sources: `reports/results/feature_set_metrics.csv`, figures 18–20 (notebook 05)
 - [ ] Conclusions, including what you learned
@@ -77,7 +77,6 @@
 - [x] Baseline: always predict "on time" (78% test accuracy, 0 recall)
 - [x] Model 1: logistic regression (trained and tuned)
 - [x] Model 2: random forest (trained and tuned)
-- [x] Model 3: histogram gradient boosting (trained and tuned)
 - [x] Class weights to handle the 24% / 76% imbalance
 - [x] Tune with `RandomizedSearchCV` + `TimeSeriesSplit`, scored on F1 or PR-AUC
 - [x] Decision threshold tuned for F1 on Aug–Sep

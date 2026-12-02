@@ -31,7 +31,6 @@ Train/test split is by time: **Jan–Sep 2025 for training, Oct–Dec 2025 for t
 - Baseline: always predict "on time"
 - Logistic regression (`class_weight="balanced"`)
 - Random forest (`class_weight="balanced_subsample"`)
-- Histogram gradient boosting (`class_weight="balanced"`)
 
 Hyperparameters are tuned with `RandomizedSearchCV` over 4 time-ordered folds (`TimeSeriesSplit`), scored on PR-AUC.
 
