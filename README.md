@@ -20,7 +20,7 @@ These columns are only known after the flight departs. They are used for explora
 
 | Group | Features |
 |---|---|
-| Schedule (12) | `dep_hour`, `arr_hour`, `part_of_day`, `DayOfWeek`, `is_weekend`, `days_to_holiday`, `hour_departures`, `day_departures`, `Reporting_Airline`, `Dest`, `CRSElapsedTime`, `Distance` |
+| Schedule (8) | `dep_hour`, `DayOfWeek`, `days_to_holiday`, `hour_departures`, `day_departures`, `Reporting_Airline`, `Dest`, `Distance` |
 | Recent history (4) | `flight_rate_28d`, `dest_rate_28d`, `clt_rate_prev_day`, `clt_rate_prev_7d`. Each is computed only from days before the flight date. |
 | Weather (13, experiment only) | temperature, wind, gusts, visibility, precipitation, low ceiling, rain, snow/ice, thunderstorms near departure, thunderstorm hours so far that day, daily thunderstorm hours, daily precipitation, daily max gust |
 

@@ -60,19 +60,10 @@ PART_OF_DAY_BINS = [-1, 5, 11, 16, 20, 23]
 PART_OF_DAY_LABELS = ["early (0-5)", "morning (6-11)", "afternoon (12-16)", "evening (17-20)", "night (21-23)"]
 
 DEST_FEATURE = ["Dest"]
-LINEAR_CATEGORICAL = ["Reporting_Airline", "part_of_day", "DayOfWeek", "dep_hour"]
-LINEAR_NUMERIC = ["days_to_holiday", "CRSElapsedTime", "Distance", "hour_departures", "day_departures"]
-TREE_CATEGORICAL = ["Reporting_Airline", "part_of_day", "DayOfWeek"]
-TREE_NUMERIC = [
-    "dep_hour",
-    "arr_hour",
-    "is_weekend",
-    "days_to_holiday",
-    "CRSElapsedTime",
-    "Distance",
-    "hour_departures",
-    "day_departures",
-]
+LINEAR_CATEGORICAL = ["Reporting_Airline", "DayOfWeek", "dep_hour"]
+LINEAR_NUMERIC = ["days_to_holiday", "Distance", "hour_departures", "day_departures"]
+TREE_CATEGORICAL = ["Reporting_Airline", "DayOfWeek"]
+TREE_NUMERIC = ["dep_hour", "days_to_holiday", "Distance", "hour_departures", "day_departures"]
 FEATURES = sorted(set(DEST_FEATURE + LINEAR_CATEGORICAL + LINEAR_NUMERIC + TREE_CATEGORICAL + TREE_NUMERIC))
 HISTORY_FEATURES = ["flight_rate_28d", "dest_rate_28d", "clt_rate_prev_day", "clt_rate_prev_7d"]
 ALL_FEATURES = FEATURES + HISTORY_FEATURES

@@ -64,7 +64,7 @@
 ## Phase 3: Preprocessing
 - [x] Set aside cancelled and diverted flights, and explain why
 - [x] Drop leakage columns from model features
-- [x] Features: departure hour, part of day, weekend flag
+- [x] Features: departure hour and day of week (part of day, weekend flag, arrival hour, and flight time dropped as duplicates)
 - [x] Features: days to nearest holiday
 - [x] Feature: scheduled CLT departures in the same hour (congestion)
 - [x] Encode airline; destination as top 30 + "other"
