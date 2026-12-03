@@ -56,9 +56,6 @@ AIRLINE_NAMES = {
     "PT": "Piedmont",
 }
 
-PART_OF_DAY_BINS = [-1, 5, 11, 16, 20, 23]
-PART_OF_DAY_LABELS = ["early (0-5)", "morning (6-11)", "afternoon (12-16)", "evening (17-20)", "night (21-23)"]
-
 DEST_FEATURE = ["Dest"]
 LINEAR_CATEGORICAL = ["Reporting_Airline", "DayOfWeek", "dep_hour"]
 LINEAR_NUMERIC = ["days_to_holiday", "Distance", "hour_departures", "day_departures"]
@@ -104,7 +101,6 @@ def add_features(df):
     out = df.copy()
     out["dep_hour"] = (out["CRSDepTime"] // 100).clip(0, 23).astype(int)
     out["arr_hour"] = ((out["CRSArrTime"] // 100) % 24).astype(int)
-    out["part_of_day"] = pd.cut(out["dep_hour"], bins=PART_OF_DAY_BINS, labels=PART_OF_DAY_LABELS).astype(str)
     out["is_weekend"] = out["DayOfWeek"].isin([6, 7]).astype(int)
     out["days_to_holiday"] = days_to_nearest_holiday(out["FlightDate"])
     out["hour_departures"] = out.groupby(["FlightDate", "dep_hour"])["Origin"].transform("size")

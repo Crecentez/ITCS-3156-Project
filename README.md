@@ -51,7 +51,7 @@ src/
   download_data.py      builds the CLT departures file from BTS
   download_weather.py   builds the hourly CLT weather file from Iowa Environmental Mesonet
   features.py           feature engineering, time split, preprocessing pipelines
-  models.py             model definitions, search spaces, threshold and metric helpers
+  models.py             model definitions, threshold and metric helpers
   plot_style.py         shared chart style
 ```
 
