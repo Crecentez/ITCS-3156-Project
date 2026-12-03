@@ -15,8 +15,8 @@
 - [ ] Cover page: title and team member names
 - [ ] Introduction: problem and why it matters
 - [ ] Data: dataset, EDA visuals, preprocessing. Sources: notebooks 01–02, figures 01–10
-- [ ] Methods: baseline + logistic regression and random forest, and why each was chosen. Sources: notebook 03, `src/models.py`, `reports/results/best_params.json`
-- [ ] Results: setup (time split, `TimeSeriesSplit` tuning, Aug–Sep thresholds), metrics, comparison, analysis. Sources: `reports/results/test_metrics.csv`, figures 11–17 (notebook 04)
+- [ ] Methods: baseline + logistic regression and random forest, and why each was chosen. Sources: notebook 03, `src/models.py`, `reports/results/thresholds.json`
+- [ ] Results: setup (time split, fixed model settings, Aug–Sep thresholds), metrics, comparison, analysis. Sources: `reports/results/test_metrics.csv`, figures 11–17 (notebook 04)
 - [ ] Improvement experiments: recent history and weather, including the upper-bound caveat. Sources: `reports/results/feature_set_metrics.csv`, figures 18–20 (notebook 05)
 - [ ] Conclusions, including what you learned
 - [ ] References in MLA (BTS on-time data, Iowa Environmental Mesonet, scikit-learn, 2–3 papers)
@@ -75,11 +75,11 @@
 
 ## Phase 4: Models
 - [x] Baseline: always predict "on time" (78% test accuracy, 0 recall)
-- [x] Model 1: logistic regression (trained and tuned)
-- [x] Model 2: random forest (trained and tuned)
+- [x] Model 1: logistic regression
+- [x] Model 2: random forest
 - [x] Class weights to handle the 24% / 76% imbalance
-- [x] Tune with `RandomizedSearchCV` + `TimeSeriesSplit`, scored on F1 or PR-AUC
-- [x] Decision threshold tuned for F1 on Aug–Sep
+- [x] Fixed model settings in `src/models.py` (a tuning search changed test PR-AUC by 0.002 or less, so it was dropped)
+- [x] Decision threshold chosen for F1 on Aug–Sep
 
 ## Phase 5: Results and analysis
 - [x] Metrics table: accuracy, precision, recall, F1, ROC-AUC, PR-AUC

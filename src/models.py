@@ -1,5 +1,4 @@
 import numpy as np
-from scipy.stats import loguniform
 from sklearn.dummy import DummyClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
@@ -12,7 +11,6 @@ from sklearn.metrics import (
     recall_score,
     roc_auc_score,
 )
-from sklearn.model_selection import RandomizedSearchCV, TimeSeriesSplit
 from sklearn.pipeline import Pipeline
 
 from features import HISTORY_FEATURES, build_preprocessor
@@ -25,48 +23,25 @@ MODEL_NAMES = {
     "forest": "Random forest",
 }
 
-SEARCH_SPACES = {
-    "logreg": {"model__C": loguniform(1e-3, 10)},
-    "forest": {
-        "model__n_estimators": [200, 300],
-        "model__max_depth": [8, 12, 16, 20, None],
-        "model__min_samples_leaf": [5, 10, 20, 50, 100],
-        "model__max_features": ["sqrt", 0.3, 0.5],
-        "model__max_samples": [0.5, 0.8],
-    },
-}
 
-N_ITER = {"logreg": 12, "forest": 15}
-
-
-def make_model(name, extra_numeric=HISTORY_FEATURES, params=None):
+def make_model(name, extra_numeric=HISTORY_FEATURES):
     if name == "baseline":
         return Pipeline([("model", DummyClassifier(strategy="most_frequent"))])
     if name == "logreg":
         kind, model = "linear", LogisticRegression(class_weight="balanced", max_iter=5000)
     elif name == "forest":
         kind = "tree"
-        model = RandomForestClassifier(class_weight="balanced_subsample", n_jobs=-1, random_state=RANDOM_STATE)
+        model = RandomForestClassifier(
+            n_estimators=100,
+            max_depth=8,
+            min_samples_leaf=100,
+            class_weight="balanced_subsample",
+            n_jobs=-1,
+            random_state=RANDOM_STATE,
+        )
     else:
         raise ValueError(name)
-    pipeline = Pipeline([("prep", build_preprocessor(kind, extra_numeric)), ("model", model)])
-    if params:
-        pipeline.set_params(**params)
-    return pipeline
-
-
-def tune(name, X, y, extra_numeric=HISTORY_FEATURES, n_splits=4):
-    search = RandomizedSearchCV(
-        make_model(name, extra_numeric),
-        SEARCH_SPACES[name],
-        n_iter=N_ITER[name],
-        scoring="average_precision",
-        cv=TimeSeriesSplit(n_splits=n_splits),
-        random_state=RANDOM_STATE,
-        n_jobs=-1 if name == "logreg" else 1,
-        refit=True,
-    )
-    return search.fit(X, y)
+    return Pipeline([("prep", build_preprocessor(kind, extra_numeric)), ("model", model)])
 
 
 def best_f1_threshold(y_true, proba):

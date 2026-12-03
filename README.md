@@ -32,7 +32,7 @@ Train/test split is by time: **Jan–Sep 2025 for training, Oct–Dec 2025 for t
 - Logistic regression (`class_weight="balanced"`)
 - Random forest (`class_weight="balanced_subsample"`)
 
-Hyperparameters are tuned with `RandomizedSearchCV` over 4 time-ordered folds (`TimeSeriesSplit`), scored on PR-AUC.
+Settings are fixed in `src/models.py`. Logistic regression uses the scikit-learn defaults. The random forest uses 100 trees, a maximum depth of 8, and at least 100 flights per leaf.
 
 ## Repository layout
 
@@ -42,11 +42,11 @@ data/processed/      CLT departures and hourly CLT weather for 2025
 notebooks/
   01_eda.ipynb                  exploratory data analysis (figures 01–10)
   02_preprocessing.ipynb        cleaning, features, leakage check, time split
-  03_models.ipynb               baseline + tuned models, thresholds, test predictions
+  03_models.ipynb               baseline + both models, thresholds, test predictions
   04_results.ipynb              metrics, curves, confusion matrices, error analysis (figures 11–17)
   05_feature_experiments.ipynb  schedule vs + history vs + weather (figures 18–20)
 reports/figures/     all figures as PNG
-reports/results/     metrics tables, tuned parameters, test predictions, importances
+reports/results/     metrics tables, thresholds, test predictions, importances
 src/
   download_data.py      builds the CLT departures file from BTS
   download_weather.py   builds the hourly CLT weather file from Iowa Environmental Mesonet
@@ -64,7 +64,7 @@ pip install -r requirements.txt
 python -m ipykernel install --sys-prefix --name clt-delays --display-name "Python (CLT delays .venv)"
 ```
 
-Open the notebooks with the **Python (CLT delays .venv)** kernel and run them in order (01 → 05). Notebook 03 takes about 10 minutes because of the hyperparameter search. Notebooks 04 and 05 read its saved outputs in `reports/results/`.
+Open the notebooks with the **Python (CLT delays .venv)** kernel and run them in order (01 → 05). Notebook 03 takes under a minute. Notebooks 04 and 05 read its saved outputs in `reports/results/`.
 
 To rebuild the processed data from the original sources (about 330 MB of downloads):
 
