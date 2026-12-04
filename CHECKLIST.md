@@ -35,7 +35,7 @@
 
 ## Phase 0: Setup
 - [x] Public GitHub repo created and shared with ckelly55-sudo
-- [x] Repo cloned locally; commits go out as ckelly55-sudo
+- [x] Repo cloned locally, and commits go out as ckelly55-sudo
 - [x] Folder layout: `src/`, `notebooks/`, `data/`, `reports/figures/`
 - [x] `README.md`, `requirements.txt`, `.gitignore`
 - [x] Python environment with pandas, scikit-learn, matplotlib, seaborn, Jupyter
@@ -67,7 +67,7 @@
 - [x] Features: departure hour and day of week (part of day, weekend flag, arrival hour, and flight time dropped as duplicates)
 - [x] Features: days to nearest holiday
 - [x] Feature: scheduled CLT departures in the same hour (congestion)
-- [x] Encode airline; destination as top 30 + "other"
+- [x] Encode airline and destination (top 30 + "other")
 - [x] Scale numeric features (logistic regression only)
 - [x] Time-based split: Jan–Sep train, Oct–Dec test
 - [x] Recent-history features (flight number, destination, CLT-wide) from prior days only
